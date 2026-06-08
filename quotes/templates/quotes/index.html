@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <title>Smart Quote Generator</title>
+
+        <link rel="stylesheet" href="{% static 'quotes/style.css' %}">
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+        <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" type="image/png">
+    </head>
+
+   <body>
+
+    <div class="page-container">
+
+        <div class="container">
+
+            <div class="quote-card">
+
+                <h1>✨ Smart Quote Generator</h1>
+
+                <p id="quote">
+                    Click the button below to get inspired.
+                </p>
+
+                <h3 id="author">
+                    - Unknown
+                </h3>
+
+                <div class="btn-group">
+
+                    <button onclick="generateQuote()">
+                        Generate Quote
+                    </button>
+
+                    <button onclick="copyQuote()">
+                        Copy Quote
+                    </button>
+
+                    <button onclick="toggleDarkMode()">
+                        Dark Mode
+                    </button>
+
+                    <button onclick="saveQuote()">
+                        Save Favorite
+                    </button>
+
+                </div>
+
+                <div class="stats-container">
+
+                    <div class="stats">
+                        <h3>Total Quotes Generated</h3>
+                        <p id="quote-count">0</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <footer>
+
+            <p>
+                Created & Built by
+                <strong>Charan Teja Epuri Using <b>Django</b></strong>
+            </p>
+
+            <div class="footer-links">
+
+                <a href="https://portfolio-site-django.onrender.com" target="_blank" >Django Portfolio</a>
+                <a href="https://github.com/charanepuri" target="_blank">GitHub</a>
+                <a href="https://www.linkedin.com/in/charan-teja-972aa9231" target="_blank">LinkedIn</a>
+                <a href="https://charan-react-portfolio.vercel.app" target="_blank">React Portfolio</a>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+    <div id="toast"></div>
+    <script src="{% static 'quotes/script.js' %}"></script>
+
+</body>
+</html>
