@@ -345,6 +345,130 @@ body.dark-mode .icon-sun {
 }
 
 /* =========================
+   About Section
+========================= */
+
+.about-section {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 34px 36px;
+    box-shadow: var(--card-shadow);
+    transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.about-header {
+    margin-bottom: 24px;
+}
+
+.section-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 6px;
+}
+
+.about-header h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.about-block h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.about-block p {
+    font-size: 0.925rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+}
+
+.tech-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tech-list li {
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    background: var(--surface-subtle);
+    border: 1px solid var(--card-border);
+}
+
+.about-divider {
+    height: 1px;
+    background: var(--divider);
+    margin: 26px 0 22px;
+}
+
+.developer-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--card-border);
+}
+
+.developer-avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+}
+
+.developer-role {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 2px;
+}
+
+.developer-info h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+}
+
+.developer-tagline {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+
+/* =========================
    Footer
 ========================= */
 
@@ -491,6 +615,21 @@ body.dark-mode .icon-sun {
 
     .btn {
         width: 100%;
+    }
+
+    .about-section {
+        padding: 26px 22px;
+        border-radius: 20px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .developer-card {
+        flex-direction: column;
+        gap: 12px;
     }
 
     .site-footer {

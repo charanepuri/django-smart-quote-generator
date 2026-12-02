@@ -77,18 +77,6 @@ function toggleDarkMode() {
     updateDarkModeLabel();
 }
 
-function saveQuote() {
-    const quote = quoteElement.innerText.trim();
-    if (!quote || quote === INITIAL_QUOTE_TEXT || quote === LOADING_QUOTE_TEXT || quote === ERROR_QUOTE_TEXT) {
-        showToast("Generate a quote before saving!");
-        return;
-    }
-
-    const author = authorElement.innerText.trim() || "- Unknown";
-    localStorage.setItem("savedQuote", JSON.stringify({ quote, author }));
-    showToast("Saved to favorites!");
-}
-
 function showToast(message) {
     const toast = document.getElementById("toast");
     toast.innerText = message;
@@ -108,22 +96,4 @@ window.addEventListener("DOMContentLoaded", () => {
         document.body.classList.add("dark-mode");
     }
     updateDarkModeLabel();
-
-    const rawSaved = localStorage.getItem("savedQuote");
-    if (!rawSaved) {
-        return;
-    }
-
-    try {
-        const parsed = JSON.parse(rawSaved);
-        if (parsed && typeof parsed.quote === "string") {
-            quoteElement.innerText = parsed.quote;
-            authorElement.innerText = parsed.author || "- Unknown";
-            return;
-        }
-    } catch (error) {
-        // Fallback for legacy plain-string savedQuote entries
-    }
-
-    quoteElement.innerText = rawSaved;
 });
