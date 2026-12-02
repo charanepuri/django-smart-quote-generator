@@ -1,168 +1,167 @@
-# 🌟 Smart Quote Generator
+# Smart Quote Generator
 
-A modern Django web application that generates inspirational quotes using a public API. The application features a beautiful glassmorphism user interface, dark mode support, quote copying functionality, local storage integration, toast notifications, and responsive design.
-
----
-
-## ✨ Features
-
-- 🎯 Generate random inspirational quotes
-- 👤 Display quote author information
-- 📋 Copy quotes to clipboard
-- 🌙 Dark mode toggle
-- 💾 Save favorite quotes using Local Storage
-- 🔔 Toast notifications for user actions
-- 📊 Quote generation counter
-- 📱 Fully responsive design
-- 🎨 Modern glassmorphism UI
-- ⚡ Fast and interactive user experience
+A modern Django web application that generates inspirational quotes using the DummyJSON Quotes API with a built-in Django JSON fallback endpoint. It features an editorial light/dark UI, session quote history, one-click clipboard copying, PNG quote card downloads, keyboard shortcuts, toast notifications, and responsive design.
 
 ---
 
-## 🛠️ Tech Stack
+## Features
+
+- **Random Quote Generation:** Fetches fresh inspirational quotes from the DummyJSON Quotes API with automatic fallback to Django's `/api/quote/` endpoint.
+- **Session Quote History:** Step back to previously generated quotes using the **Previous** button.
+- **Copy to Clipboard:** Copies both the quote and its author with one click and shows toast confirmation.
+- **Download PNG Quote Card:** Exports the active quote as a styled `1200x675` PNG card matching your current light or dark theme.
+- **Light & Dark Mode:** Theme toggle persisted in browser `localStorage`.
+- **Keyboard Shortcuts:** `N` (New), `P` (Previous), `C` (Copy), `D` (Download Card), and `T` (Toggle Theme).
+- **About & Developer Section:** Includes project overview, technology stack badges, and developer profile.
+- **Responsive Design:** Adapts cleanly across desktop and mobile viewports.
+
+---
+
+## Tech Stack
 
 ### Backend
-
 - Django
+- WhiteNoise
+- Gunicorn
 
 ### Frontend
-
 - HTML5
-- CSS3
-- JavaScript
+- CSS3 (CSS Variables, Frosted Glass UI, Fraunces & Plus Jakarta Sans typography)
+- JavaScript (Fetch API, HTML5 Canvas export, Local Storage, Keyboard Shortcuts)
 
 ### API
+- DummyJSON Quotes API (`https://dummyjson.com/quotes/random`)
+- Local Django fallback endpoint (`/api/quote/`)
 
-- DummyJSON Quotes API
-
-### Deployment
-
+### Deployment & Version Control
 - Render
-
-### Version Control
-
 - Git & GitHub
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 quote_project/
 │
 ├── quote_project/
+│   ├── asgi.py
 │   ├── settings.py
 │   ├── urls.py
 │   └── wsgi.py
 │
 ├── quotes/
+│   ├── migrations/
+│   │   └── __init__.py
 │   ├── static/
+│   │   ├── Smart Quote Generator.png
 │   │   └── quotes/
-│   │       ├── style.css
-│   │       └── script.js
-│   │
+│   │       ├── script.js
+│   │       └── style.css
 │   ├── templates/
 │   │   └── quotes/
 │   │       └── index.html
-│   │
-│   ├── views.py
-│   └── urls.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── models.py
+│   ├── tests.py
+│   ├── urls.py
+│   └── views.py
 │
-├── requirements.txt
-├── Procfile
 ├── manage.py
-└── README.md
+├── Procfile
+├── readme.md
+└── requirements.txt
 ```
 
 ---
 
-## ⚙️ Installation
+## Installation & Local Setup
 
-### Clone Repository
+### 1. Clone Repository
 
 ```bash
 git clone https://github.com/charanepuri/django-smart-quote-generator.git
-```
-
-### Navigate to Project
-
-```bash
 cd django-smart-quote-generator
 ```
 
-### Create Virtual Environment
+### 2. Create & Activate Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-### Activate Virtual Environment
-
-#### Windows
-
+**Windows:**
 ```bash
 venv\Scripts\activate
 ```
 
-#### Mac/Linux
-
+**macOS / Linux:**
 ```bash
 source venv/bin/activate
 ```
 
-### Install Dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Run Server
+### 4. Run Server
 
 ```bash
 python manage.py runserver
 ```
 
-Open:
+Open `http://127.0.0.1:8000/` in your browser.
 
-```text
-http://127.0.0.1:8000/
+---
+
+## Running Tests & Checks
+
+```bash
+python manage.py check
+python manage.py test
 ```
 
 ---
 
-## 🎯 Key Learning Outcomes
+## Production Deployment (Render)
 
-- Django project structure and routing
-- Static files management in Django
-- API integration using JavaScript Fetch API
-- DOM manipulation techniques
-- Local Storage implementation
-- Responsive web design
-- UI/UX enhancement techniques
-- Deployment preparation and hosting
+Set the following environment variables on your hosting platform:
+
+- `DEBUG=False`
+- `SECRET_KEY=<your-strong-random-secret-key>`
+
+Build & start commands:
+
+```bash
+pip install -r requirements.txt && python manage.py collectstatic --noinput
+```
+
+```bash
+gunicorn quote_project.wsgi
+```
 
 ---
 
-## 👨‍💻 Author
+## Documentation & Links
+
+- **GitHub Repository:** https://github.com/charanepuri/django-smart-quote-generator
+- **Documentation:** https://drive.google.com/file/d/1U4-_Wd5CGDeLSvkLILivz8uRg6nU-Q0C/view?usp=sharing
+
+---
+
+## Author
 
 **Charan Teja Epuri**
 
-### Connect With Me
-
-- GitHub: https://github.com/charanepuri
-
-- LinkedIn: https://www.linkedin.com/in/charan-teja-epuri
-
-- Portfolio: https://charan-react-portfolio.vercel.app
+- **GitHub:** https://github.com/charanepuri
+- **LinkedIn:** https://www.linkedin.com/in/charan-teja-972aa9231
+- **Portfolio:** https://portfolio-site-django.onrender.com/
 
 ---
 
-## ⭐ Support
-
-If you like this project, consider giving it a star on GitHub and sharing your feedback.
-
----
-
-## 📄 License
+## License
 
 This project is created for educational and portfolio purposes.
