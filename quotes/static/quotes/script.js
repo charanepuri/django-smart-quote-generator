@@ -1,7 +1,10 @@
 const quoteElement = document.getElementById("quote");
 const authorElement = document.getElementById("author");
 const quoteCountElement = document.getElementById("quote-count");
+const favoriteStatusElement = document.getElementById("favorite-status");
+const generateButton = document.getElementById("generate-btn");
 const darkModeButton = document.getElementById("dark-mode-btn");
+const darkModeLabel = document.getElementById("dark-mode-label");
 
 const INITIAL_QUOTE_TEXT = "Click the button below to get inspired.";
 const LOADING_QUOTE_TEXT = "Loading inspirational quote...";
@@ -13,7 +16,25 @@ if (Number.isNaN(count) || count < 0) {
 }
 quoteCountElement.innerText = count;
 
+let toastTimeoutId = null;
+
+function setLoadingState(isLoading) {
+    if (generateButton) {
+        generateButton.disabled = isLoading;
+        generateButton.classList.toggle("is-loading", isLoading);
+    }
+    quoteElement.classList.toggle("is-updating", isLoading);
+}
+
+function updateFavoriteStatus(hasSaved) {
+    if (!favoriteStatusElement) {
+        return;
+    }
+    favoriteStatusElement.innerText = hasSaved ? "Saved locally" : "None saved";
+}
+
 async function generateQuote() {
+    setLoadingState(true);
     quoteElement.innerText = LOADING_QUOTE_TEXT;
     authorElement.innerText = "";
 
@@ -37,6 +58,8 @@ async function generateQuote() {
     } catch (error) {
         quoteElement.innerText = ERROR_QUOTE_TEXT;
         authorElement.innerText = "- Unknown";
+    } finally {
+        setLoadingState(false);
     }
 }
 
@@ -52,18 +75,19 @@ async function copyQuote() {
 
     try {
         await navigator.clipboard.writeText(textToCopy);
-        showToast("Quote copied successfully!");
+        showToast("Quote copied to clipboard!");
     } catch (error) {
         showToast("Unable to copy quote to clipboard.");
     }
 }
 
 function updateDarkModeLabel() {
-    if (!darkModeButton) {
+    const target = darkModeLabel || darkModeButton;
+    if (!target) {
         return;
     }
     const isDark = document.body.classList.contains("dark-mode");
-    darkModeButton.innerText = isDark ? "Light Mode" : "Dark Mode";
+    target.innerText = isDark ? "Light Mode" : "Dark Mode";
 }
 
 function toggleDarkMode() {
@@ -81,7 +105,8 @@ function saveQuote() {
 
     const author = authorElement.innerText.trim() || "- Unknown";
     localStorage.setItem("savedQuote", JSON.stringify({ quote, author }));
-    showToast("Quote saved successfully!");
+    updateFavoriteStatus(true);
+    showToast("Saved to favorites!");
 }
 
 function showToast(message) {
@@ -89,8 +114,12 @@ function showToast(message) {
     toast.innerText = message;
     toast.classList.add("show");
 
-    setTimeout(() => {
+    if (toastTimeoutId !== null) {
+        clearTimeout(toastTimeoutId);
+    }
+    toastTimeoutId = setTimeout(() => {
         toast.classList.remove("show");
+        toastTimeoutId = null;
     }, 2500);
 }
 
@@ -102,8 +131,11 @@ window.addEventListener("DOMContentLoaded", () => {
 
     const rawSaved = localStorage.getItem("savedQuote");
     if (!rawSaved) {
+        updateFavoriteStatus(false);
         return;
     }
+
+    updateFavoriteStatus(true);
 
     try {
         const parsed = JSON.parse(rawSaved);
