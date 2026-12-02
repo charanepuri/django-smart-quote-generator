@@ -1,7 +1,5 @@
 const quoteElement = document.getElementById("quote");
 const authorElement = document.getElementById("author");
-const quoteCountElement = document.getElementById("quote-count");
-const favoriteStatusElement = document.getElementById("favorite-status");
 const generateButton = document.getElementById("generate-btn");
 const darkModeButton = document.getElementById("dark-mode-btn");
 const darkModeLabel = document.getElementById("dark-mode-label");
@@ -9,12 +7,6 @@ const darkModeLabel = document.getElementById("dark-mode-label");
 const INITIAL_QUOTE_TEXT = "Click the button below to get inspired.";
 const LOADING_QUOTE_TEXT = "Loading inspirational quote...";
 const ERROR_QUOTE_TEXT = "Unable to load quote. Please try again.";
-
-let count = Number.parseInt(localStorage.getItem("quoteCount"), 10);
-if (Number.isNaN(count) || count < 0) {
-    count = 0;
-}
-quoteCountElement.innerText = count;
 
 let toastTimeoutId = null;
 
@@ -24,13 +16,6 @@ function setLoadingState(isLoading) {
         generateButton.classList.toggle("is-loading", isLoading);
     }
     quoteElement.classList.toggle("is-updating", isLoading);
-}
-
-function updateFavoriteStatus(hasSaved) {
-    if (!favoriteStatusElement) {
-        return;
-    }
-    favoriteStatusElement.innerText = hasSaved ? "Saved locally" : "None saved";
 }
 
 async function generateQuote() {
@@ -51,10 +36,6 @@ async function generateQuote() {
 
         quoteElement.innerText = `"${data.quote}"`;
         authorElement.innerText = `- ${data.author || "Unknown"}`;
-
-        count += 1;
-        localStorage.setItem("quoteCount", String(count));
-        quoteCountElement.innerText = count;
     } catch (error) {
         quoteElement.innerText = ERROR_QUOTE_TEXT;
         authorElement.innerText = "- Unknown";
@@ -105,7 +86,6 @@ function saveQuote() {
 
     const author = authorElement.innerText.trim() || "- Unknown";
     localStorage.setItem("savedQuote", JSON.stringify({ quote, author }));
-    updateFavoriteStatus(true);
     showToast("Saved to favorites!");
 }
 
@@ -131,11 +111,8 @@ window.addEventListener("DOMContentLoaded", () => {
 
     const rawSaved = localStorage.getItem("savedQuote");
     if (!rawSaved) {
-        updateFavoriteStatus(false);
         return;
     }
-
-    updateFavoriteStatus(true);
 
     try {
         const parsed = JSON.parse(rawSaved);

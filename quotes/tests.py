@@ -16,8 +16,8 @@ class HomeViewTests(TestCase):
 
         self.assertContains(response, 'id="quote"')
         self.assertContains(response, 'id="author"')
-        self.assertContains(response, 'id="quote-count"')
-        self.assertContains(response, 'id="favorite-status"')
+        self.assertNotContains(response, 'id="quote-count"')
+        self.assertNotContains(response, 'id="favorite-status"')
         self.assertContains(response, 'id="generate-btn"')
         self.assertContains(response, 'id="dark-mode-btn"')
         self.assertContains(response, 'id="dark-mode-label"')
