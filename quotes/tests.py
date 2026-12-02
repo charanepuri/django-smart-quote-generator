@@ -23,4 +23,8 @@ class HomeViewTests(TestCase):
         self.assertContains(response, 'id="dark-mode-label"')
         self.assertContains(response, 'quotes/style.css')
         self.assertContains(response, 'quotes/script.js')
+        self.assertContains(response, 'Smart%20Quote%20Generator.png')
+        self.assertContains(response, 'https://github.com/charanepuri/django-smart-quote-generator')
+        self.assertContains(response, 'https://drive.google.com/file/d/1U4-_Wd5CGDeLSvkLILivz8uRg6nU-Q0C/view?usp=sharing')
+        self.assertContains(response, 'https://portfolio-site-django.onrender.com/')
         self.assertContains(response, 'rel="noopener noreferrer"')

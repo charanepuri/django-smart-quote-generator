@@ -79,17 +79,47 @@
             </section>
         </main>
 
-        <footer>
-            <p class="credit">
-                Created &amp; Built by <strong>Charan Teja Epuri</strong> using <span>Django</span>
-            </p>
+        <footer class="site-footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="{% static 'Smart Quote Generator.png' %}" alt="Smart Quote Generator Logo" class="footer-logo">
+                    <p class="footer-tagline">Daily sparks of wisdom, clarity, and motivation.</p>
+                </div>
 
-            <nav class="footer-links" aria-label="Developer links">
-                <a href="https://portfolio-site-django.onrender.com" target="_blank" rel="noopener noreferrer">Django Portfolio</a>
-                <a href="https://github.com/charanepuri" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a href="https://www.linkedin.com/in/charan-teja-972aa9231" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a href="https://charan-react-portfolio.vercel.app" target="_blank" rel="noopener noreferrer">React Portfolio</a>
-            </nav>
+                <div class="footer-column">
+                    <h2>Project</h2>
+                    <ul>
+                        <li>
+                            <a href="https://github.com/charanepuri/django-smart-quote-generator" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+                        </li>
+                        <li>
+                            <a href="https://drive.google.com/file/d/1U4-_Wd5CGDeLSvkLILivz8uRg6nU-Q0C/view?usp=sharing" target="_blank" rel="noopener noreferrer">Documentation</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h2>Connect</h2>
+                    <ul>
+                        <li>
+                            <a href="https://github.com/charanepuri" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com/in/charan-teja-972aa9231" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        </li>
+                        <li>
+                            <a href="https://portfolio-site-django.onrender.com/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-divider" aria-hidden="true"></div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Charan Teja Epuri. All rights reserved.</p>
+                <p class="footer-tech">Built with <span>Django</span>, HTML, CSS &amp; JavaScript</p>
+            </div>
         </footer>
     </div>
 
